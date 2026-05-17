@@ -1,4 +1,7 @@
 build/
+build-*/
+chat_data/
+server_data/
 *.o
 *.obj
 *.exe
