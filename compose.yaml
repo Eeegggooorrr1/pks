@@ -1,0 +1,52 @@
+services:
+  server:
+    build:
+      context: .
+    image: securechat
+    command: ["/opt/securechat/bin/server_app", "5555"]
+    ports:
+      - "5555:5555"
+    volumes:
+      - server_data:/app/server_data
+    restart: unless-stopped
+
+  client:
+    build:
+      context: .
+    image: securechat
+    command: ["/opt/securechat/bin/client_app"]
+    stdin_open: true
+    tty: true
+    depends_on:
+      - server
+    volumes:
+      - client_data:/app/chat_data
+
+  tests:
+    build:
+      context: .
+    image: securechat
+    command:
+      - /bin/sh
+      - -c
+      - >
+        /opt/securechat/tests/chat_tests &&
+        /opt/securechat/tests/scenarios/scenario_registration_login &&
+        /opt/securechat/tests/scenarios/scenario_contact_management &&
+        /opt/securechat/tests/scenarios/scenario_symmetric_message &&
+        /opt/securechat/tests/scenarios/scenario_asymmetric_key_exchange &&
+        /opt/securechat/tests/scenarios/scenario_history_export
+    profiles:
+      - test
+
+  unit:
+    build:
+      context: .
+    image: securechat
+    command: ["/opt/securechat/tests/chat_tests", "-s"]
+    profiles:
+      - test
+
+volumes:
+  server_data:
+  client_data:

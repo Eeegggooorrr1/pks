@@ -45,7 +45,7 @@ ProtocolPacket makeRequest(
 }
 
 std::string readLine(const std::string& prompt) {
-    std::cout << prompt;
+    std::cout << prompt << std::flush;
     std::string value;
     std::getline(std::cin, value);
     return value;

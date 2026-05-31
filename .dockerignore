@@ -1,0 +1,16 @@
+.git
+.gitignore
+build
+build-*
+build-manual
+CMakeFiles
+CMakeCache.txt
+cmake_install.cmake
+chat_data
+server_data
+*.o
+*.obj
+*.exe
+*.log
+*.sqlite
+*.pem

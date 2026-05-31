@@ -95,3 +95,54 @@ build/tests/scenarios
 - `chat_data/messages.sqlite` - локальная история клиента;
 - `chat_data/<login>_private_key.pem` - приватный ключ клиента;
 - `server_data/chat.sqlite` - серверная база данных.
+
+## Docker
+
+
+Сборка образа:
+
+```powershell
+docker compose build
+```
+
+Запуск сервера:
+
+```powershell
+docker compose up -d server
+```
+
+Просмотр логов сервера:
+
+```powershell
+docker compose logs -f server
+```
+
+Перезапуск сервера:
+
+```powershell
+docker compose restart server
+```
+
+Запуск клиента:
+
+```powershell
+docker compose run --rm client
+```
+
+Запуск всех тестов:
+
+```powershell
+docker compose run --rm tests
+```
+
+Запуск unit тестов:
+
+```powershell
+docker compose run --rm unit
+```
+
+Остановка контейнеров:
+
+```powershell
+docker compose down
+```
